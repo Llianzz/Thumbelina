@@ -1,0 +1,1890 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Garden Of Words ✨ Untuk Angkasaku</title>
+
+  <!-- Google Fonts: Cormorant Garamond, Great Vibes, Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Great+Vibes&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet" />
+
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            script: ['"Great Vibes"', 'cursive'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            blush: '#FADADD',
+            petal: '#F4B6C2',
+            rosewood: '#C06C84',
+            ivory: '#FFF9F2',
+            sage: '#9BB59E',
+            goldGlow: '#F8D47C',
+          },
+          boxShadow: {
+            fairy: '0 22px 55px -16px rgba(192, 108, 132, 0.28), 0 0 0 1px rgba(255,255,255,0.58) inset',
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* ===== 3-Mode Theme Variables (Pagi / Senja / Malam) ===== */
+    :root,
+    body[data-theme="senja"] {
+      --bg-1: #fde4e1;
+      --bg-2: #f9d4dc;
+      --bg-3: #e7dcf6;
+      --bg-4: #fce6c8;
+      --text-main: #482e3d;
+      --text-soft: #755367;
+      --card-bg: rgba(255, 249, 245, 0.74);
+      --card-border: rgba(255, 255, 255, 0.8);
+      --letter-bg: rgba(255, 251, 245, 0.92);
+      --accent: #cc5d7b;
+      --accent-2: #e38ca2;
+      --pill-bg: rgba(255, 255, 255, 0.72);
+      --firefly-rgb: 255, 222, 128;
+      --petal-a: 247, 178, 198;
+      --petal-b: 255, 221, 196;
+      --petal-c: 226, 200, 246;
+      --sunbeam-opacity: 0.22;
+      --flower-glow: drop-shadow(0 16px 32px rgba(155, 84, 110, 0.18));
+    }
+
+    body[data-theme="pagi"] {
+      --bg-1: #fff9e8;
+      --bg-2: #edf6ea;
+      --bg-3: #fdecef;
+      --bg-4: #e4f3ea;
+      --text-main: #3d352c;
+      --text-soft: #6c6052;
+      --card-bg: rgba(255, 254, 249, 0.8);
+      --card-border: rgba(255, 255, 255, 0.92);
+      --letter-bg: rgba(255, 253, 246, 0.94);
+      --accent: #c96880;
+      --accent-2: #e291a4;
+      --pill-bg: rgba(255, 255, 255, 0.82);
+      --firefly-rgb: 248, 200, 86;
+      --petal-a: 252, 195, 210;
+      --petal-b: 255, 236, 190;
+      --petal-c: 205, 230, 212;
+      --sunbeam-opacity: 0.36;
+      --flower-glow: drop-shadow(0 14px 28px rgba(120, 110, 90, 0.15));
+    }
+
+    body[data-theme="malam"] {
+      --bg-1: #0f2029;
+      --bg-2: #1f1b38;
+      --bg-3: #0e2d2d;
+      --bg-4: #181a34;
+      --text-main: #fdf5ea;
+      --text-soft: #d9c9e4;
+      --card-bg: rgba(24, 28, 48, 0.72);
+      --card-border: rgba(248, 212, 124, 0.3);
+      --letter-bg: rgba(28, 28, 46, 0.9);
+      --accent: #f09bb2;
+      --accent-2: #d97896;
+      --pill-bg: rgba(255, 255, 255, 0.14);
+      --firefly-rgb: 255, 232, 125;
+      --petal-a: 245, 174, 200;
+      --petal-b: 224, 200, 252;
+      --petal-c: 185, 230, 240;
+      --sunbeam-opacity: 0.08;
+      --flower-glow: drop-shadow(0 0 26px rgba(248, 212, 124, 0.28)) drop-shadow(0 12px 26px rgba(0, 0, 0, 0.4));
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: linear-gradient(135deg, var(--bg-1) 0%, var(--bg-2) 34%, var(--bg-3) 68%, var(--bg-4) 100%);
+      background-size: 220% 220%;
+      animation: bgDrift 20s ease-in-out infinite;
+      color: var(--text-main);
+      transition: color 0.5s ease, background 0.8s ease;
+    }
+
+    @keyframes bgDrift {
+
+      0%,
+      100% {
+        background-position: 0% 50%;
+      }
+
+      50% {
+        background-position: 100% 50%;
+      }
+    }
+
+    /* Sunbeam overlays */
+    .sunbeams {
+      background:
+        radial-gradient(ellipse at 18% 12%, rgba(255, 244, 204, 0.7), transparent 48%),
+        radial-gradient(ellipse at 82% 8%, rgba(255, 218, 228, 0.55), transparent 45%);
+      opacity: var(--sunbeam-opacity);
+      transition: opacity 0.6s ease;
+    }
+
+    .glass-card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      backdrop-filter: blur(15px);
+      -webkit-backdrop-filter: blur(15px);
+      transition: background 0.45s ease, border-color 0.45s ease;
+    }
+
+    .letter-paper {
+      background: var(--letter-bg);
+      border: 1.5px solid var(--card-border);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+    }
+
+    .bouquet-svg-filter {
+      filter: var(--flower-glow);
+      transition: filter 0.5s ease;
+    }
+
+    /* Stage transitions */
+    @keyframes stageIn {
+      0% {
+        opacity: 0;
+        transform: translateY(22px) scale(0.97);
+        filter: blur(4px);
+      }
+
+      100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+        filter: blur(0);
+      }
+    }
+
+    .stage-enter {
+      animation: stageIn 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* Gentle float & sway */
+    @keyframes floatSlow {
+
+      0%,
+      100% {
+        transform: translateY(0px) rotate(0deg);
+      }
+
+      50% {
+        transform: translateY(-10px) rotate(1.8deg);
+      }
+    }
+
+    .animate-float {
+      animation: floatSlow 4.8s ease-in-out infinite;
+    }
+
+    @keyframes swayA {
+
+      0%,
+      100% {
+        transform: rotate(-1.4deg);
+      }
+
+      50% {
+        transform: rotate(1.4deg);
+      }
+    }
+
+    @keyframes swayB {
+
+      0%,
+      100% {
+        transform: rotate(1.6deg);
+      }
+
+      50% {
+        transform: rotate(-1.6deg);
+      }
+    }
+
+    .sway-a {
+      transform-origin: 600px 640px;
+      animation: swayA 6.4s ease-in-out infinite;
+    }
+
+    .sway-b {
+      transform-origin: 600px 640px;
+      animation: swayB 7.8s ease-in-out infinite;
+    }
+
+    .sway-c {
+      transform-origin: 600px 660px;
+      animation: swayA 8.6s ease-in-out infinite;
+    }
+
+    /* Soft shake on wrong answer */
+    @keyframes shakeSoft {
+
+      0%,
+      100% {
+        transform: translateX(0);
+      }
+
+      18% {
+        transform: translateX(-9px) rotate(-0.6deg);
+      }
+
+      36% {
+        transform: translateX(8px) rotate(0.6deg);
+      }
+
+      54% {
+        transform: translateX(-6px) rotate(-0.4deg);
+      }
+
+      72% {
+        transform: translateX(4px) rotate(0.3deg);
+      }
+    }
+
+    .shake-card {
+      animation: shakeSoft 0.5s cubic-bezier(.36, .07, .19, .97) both;
+    }
+
+    /* ===== Choreographed Bouquet Blooming ===== */
+    .bouquet-bloom .bloom-leaf {
+      transform-box: fill-box;
+      transform-origin: center bottom;
+      animation: leafUnfurl 1.15s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+    }
+
+    .bouquet-bloom .bloom-wrap {
+      transform-box: fill-box;
+      transform-origin: center bottom;
+      animation: wrapRise 0.9s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+    }
+
+    .bouquet-bloom .bloom-flower {
+      transform-box: fill-box;
+      transform-origin: center center;
+      animation: flowerUnfold 1.15s cubic-bezier(0.22, 1.38, 0.36, 1) backwards;
+    }
+
+    .bouquet-bloom .bloom-filler {
+      transform-box: fill-box;
+      transform-origin: center center;
+      animation: fillerPop 0.85s ease-out backwards;
+    }
+
+    @keyframes leafUnfurl {
+      0% {
+        transform: scale(0.2) translateY(35px);
+        opacity: 0;
+      }
+
+      100% {
+        transform: scale(1) translateY(0);
+        opacity: 1;
+      }
+    }
+
+    @keyframes wrapRise {
+      0% {
+        transform: translateY(32px) scale(0.92);
+        opacity: 0;
+      }
+
+      100% {
+        transform: translateY(0) scale(1);
+        opacity: 1;
+      }
+    }
+
+    @keyframes flowerUnfold {
+      0% {
+        transform: scale(0.06) rotate(-18deg);
+        opacity: 0;
+      }
+
+      65% {
+        transform: scale(1.07) rotate(3deg);
+        opacity: 1;
+      }
+
+      100% {
+        transform: scale(1) rotate(0deg);
+        opacity: 1;
+      }
+    }
+
+    @keyframes fillerPop {
+      0% {
+        transform: scale(0.1);
+        opacity: 0;
+      }
+
+      100% {
+        transform: scale(1);
+        opacity: 1;
+      }
+    }
+
+    /* Interactive click bounce on flowers */
+    @keyframes flowerBounce {
+      0% {
+        transform: scale(1) rotate(0deg);
+      }
+
+      30% {
+        transform: scale(1.18) rotate(-6deg);
+      }
+
+      62% {
+        transform: scale(0.95) rotate(5deg);
+      }
+
+      100% {
+        transform: scale(1) rotate(0deg);
+      }
+    }
+
+    .flower-bounce {
+      transform-box: fill-box;
+      transform-origin: center center;
+      animation: flowerBounce 0.58s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    /* Aura pulse */
+    @keyframes auraPulse {
+
+      0%,
+      100% {
+        opacity: 0.42;
+        transform: scale(0.94);
+      }
+
+      50% {
+        opacity: 0.82;
+        transform: scale(1.07);
+      }
+    }
+
+    .aura-pulse {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: auraPulse 3.8s ease-in-out infinite;
+    }
+
+    /* Butterflies */
+    @keyframes wingFlap {
+
+      0%,
+      100% {
+        transform: scaleX(1);
+      }
+
+      50% {
+        transform: scaleX(0.28);
+      }
+    }
+
+    .b-wing {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: wingFlap 0.3s ease-in-out infinite alternate;
+    }
+
+    @keyframes bfFloat1 {
+
+      0%,
+      100% {
+        transform: translate(0px, 0px) rotate(8deg);
+      }
+
+      25% {
+        transform: translate(34px, -24px) rotate(-6deg);
+      }
+
+      50% {
+        transform: translate(14px, -46px) rotate(12deg);
+      }
+
+      75% {
+        transform: translate(-26px, -18px) rotate(-10deg);
+      }
+    }
+
+    @keyframes bfFloat2 {
+
+      0%,
+      100% {
+        transform: translate(0px, 0px) rotate(-10deg);
+      }
+
+      33% {
+        transform: translate(-38px, -28px) rotate(9deg);
+      }
+
+      66% {
+        transform: translate(-12px, -50px) rotate(-6deg);
+      }
+    }
+
+    @keyframes bfFloat3 {
+
+      0%,
+      100% {
+        transform: translate(0px, 0px) rotate(4deg);
+      }
+
+      40% {
+        transform: translate(28px, 18px) rotate(-8deg);
+      }
+
+      75% {
+        transform: translate(-22px, -26px) rotate(10deg);
+      }
+    }
+
+    .bf-path-1 {
+      animation: bfFloat1 9.5s ease-in-out infinite;
+    }
+
+    .bf-path-2 {
+      animation: bfFloat2 11.4s ease-in-out infinite;
+    }
+
+    .bf-path-3 {
+      animation: bfFloat3 10.2s ease-in-out infinite;
+    }
+
+    .bf-path-4 {
+      animation: bfFloat1 12.6s ease-in-out infinite reverse;
+    }
+
+    .bf-path-5 {
+      animation: bfFloat2 8.8s ease-in-out infinite reverse;
+    }
+
+    /* Pollen sparkles */
+    @keyframes pollenUp {
+      0% {
+        transform: translate(0, 0) scale(0.5);
+        opacity: 0;
+      }
+
+      25% {
+        opacity: 0.95;
+      }
+
+      100% {
+        transform: translate(var(--dx, 14px), -90px) scale(1.2);
+        opacity: 0;
+      }
+    }
+
+    .pollen-spark {
+      animation: pollenUp var(--dur, 4.2s) ease-out infinite;
+      animation-delay: var(--del, 0s);
+    }
+
+    /* Progress buds */
+    .progress-bud .bud-bloom {
+      transform-box: fill-box;
+      transform-origin: center;
+      transform: scale(0.2);
+      opacity: 0;
+      transition: transform 0.65s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.45s ease;
+    }
+
+    .progress-bud .bud-closed {
+      transform-box: fill-box;
+      transform-origin: center;
+      transition: transform 0.4s ease, opacity 0.35s ease;
+    }
+
+    .progress-bud.is-bloomed .bud-closed {
+      opacity: 0;
+      transform: scale(0.35);
+    }
+
+    .progress-bud.is-bloomed .bud-bloom {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    /* Letter fade-in lines */
+    @keyframes lineReveal {
+      from {
+        opacity: 0;
+        transform: translateY(12px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .letter-line {
+      opacity: 0;
+    }
+
+    .letter-line.show {
+      animation: lineReveal 0.85s ease forwards;
+    }
+
+    /* Wax seal glow */
+    @keyframes sealPulse {
+
+      0%,
+      100% {
+        box-shadow: 0 8px 26px -4px rgba(204, 93, 123, 0.55), 0 0 0 0 rgba(248, 212, 124, 0.5);
+      }
+
+      50% {
+        box-shadow: 0 10px 32px -2px rgba(204, 93, 123, 0.68), 0 0 0 10px rgba(248, 212, 124, 0);
+      }
+    }
+
+    .btn-seal-pulse {
+      animation: sealPulse 2.3s ease-in-out infinite;
+    }
+
+    .fairy-input:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 4px rgba(204, 93, 123, 0.22);
+    }
+
+    .theme-pill-active {
+      background: linear-gradient(135deg, #e0829d 0%, #c95f7d 100%) !important;
+      color: #fff !important;
+      box-shadow: 0 6px 18px -6px rgba(201, 95, 125, 0.6);
+    }
+  </style>
+</head>
+
+<body data-theme="senja"
+  class="font-sans min-h-[100dvh] overflow-x-hidden relative selection:bg-pink-200 selection:text-rose-900">
+
+  <!-- Soft atmospheric sunbeams -->
+  <div class="sunbeams fixed inset-0 pointer-events-none z-0"></div>
+
+  <!-- Full-screen HTML5 Canvas: falling petals, golden dust, fireflies, burst sparks -->
+  <canvas id="gardenCanvas" class="fixed inset-0 w-full h-full pointer-events-none z-0"></canvas>
+
+  <!-- Corner Controls (accessible across all stages) -->
+  <header class="fixed top-3 right-3 sm:top-4 sm:right-5 z-40 flex items-center gap-2">
+    <button id="cornerThemeBtn" type="button" aria-label="Ganti suasana cahaya taman"
+      class="glass-card flex items-center gap-1.5 px-3.5 py-2 min-h-[42px] rounded-full text-xs sm:text-sm font-semibold shadow-sm hover:scale-105 active:scale-95 transition cursor-pointer"
+      style="color: var(--text-main);">
+      <span id="cornerThemeIcon">🌇</span>
+      <span id="cornerThemeLabel">Senja</span>
+    </button>
+    <button id="cornerSoundBtn" type="button" aria-label="Nyalakan atau matikan musik"
+      class="glass-card flex items-center justify-center w-[42px] h-[42px] rounded-full text-base shadow-sm hover:scale-105 active:scale-95 transition cursor-pointer"
+      style="color: var(--text-main);" title="Suara">
+      <span class="sound-icon">🔇</span>
+    </button>
+  </header>
+
+  <!-- Floating Whisper Toast when tapping flowers -->
+  <div id="whisperToast" aria-live="polite"
+    class="fixed top-16 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 -translate-y-2 transition-all duration-300 glass-card px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold shadow-fairy max-w-[92vw] text-center"
+    style="color: var(--text-main);"></div>
+
+  <!-- Main Stage Wrapper -->
+  <main class="relative z-10 min-h-[100dvh] flex flex-col items-center justify-center px-3 sm:px-6 py-16 sm:py-12">
+
+    <!-- ================= STAGE 1: NAME GATE ================= -->
+    <section id="stage1" class="w-full max-w-md stage-enter">
+      <div id="stage1Card" class="glass-card rounded-[2rem] p-6 sm:p-9 shadow-fairy relative overflow-hidden">
+        <!-- Corner vine flourishes -->
+        <svg class="absolute -top-1 -left-1 w-24 h-24 opacity-50 pointer-events-none" viewBox="0 0 90 90" fill="none">
+          <path d="M4 86 C10 42, 42 10, 86 4" stroke="#85AB8E" stroke-width="2" stroke-linecap="round" />
+          <path d="M24 40 C16 28, 22 18, 33 24 C31 33, 28 37, 24 40Z" fill="#98C1A2" />
+          <path d="M44 20 C38 10, 46 2, 56 10 C52 17, 48 19, 44 20Z" fill="#A9CEA9" />
+          <circle cx="64" cy="12" r="4" fill="#F6B2C3" />
+          <circle cx="15" cy="58" r="3" fill="#F8D47C" />
+        </svg>
+        <svg class="absolute -bottom-1 -right-1 w-24 h-24 opacity-50 rotate-180 pointer-events-none" viewBox="0 0 90 90"
+          fill="none">
+          <path d="M4 86 C10 42, 42 10, 86 4" stroke="#85AB8E" stroke-width="2" stroke-linecap="round" />
+          <path d="M24 40 C16 28, 22 18, 33 24 C31 33, 28 37, 24 40Z" fill="#98C1A2" />
+          <circle cx="64" cy="12" r="4" fill="#F6B2C3" />
+        </svg>
+
+        <!-- Floating Thumbelina Bud Emblem -->
+        <div class="flex justify-center mb-4">
+          <div class="animate-float relative">
+            <div class="absolute inset-0 rounded-full bg-amber-200/45 blur-xl scale-125"></div>
+            <svg width="92" height="92" viewBox="0 0 100 100" fill="none" class="relative z-10">
+              <defs>
+                <radialGradient id="gateBudGrad" cx="50%" cy="35%" r="65%">
+                  <stop offset="0%" stop-color="#FFE9EE" />
+                  <stop offset="55%" stop-color="#F6AFC0" />
+                  <stop offset="100%" stop-color="#D16885" />
+                </radialGradient>
+              </defs>
+              <path d="M50 88 C50 74, 50 66, 50 56" stroke="#4E8062" stroke-width="3.6" stroke-linecap="round" />
+              <path d="M50 74 C36 72, 28 60, 33 52 C42 54, 48 62, 50 74Z" fill="#76A885" />
+              <path d="M50 72 C64 70, 72 58, 67 50 C58 52, 52 60, 50 72Z" fill="#8ABB97" />
+              <path d="M50 15 C32 30, 30 52, 50 62 C70 52, 68 30, 50 15Z" fill="url(#gateBudGrad)" />
+              <path d="M50 20 C40 34, 40 49, 50 59 C60 49, 60 34, 50 20Z" fill="#FFE2E9" opacity="0.72" />
+              <path d="M35 51 C42 56, 46 60, 50 64 C54 60, 58 56, 65 51 C60 60, 54 66, 50 66 C46 66, 40 60, 35 51Z"
+                fill="#4E8062" />
+              <circle cx="50" cy="11" r="2.8" fill="#F8D47C" />
+              <circle cx="28" cy="28" r="2" fill="#F8D47C" opacity="0.85" />
+              <circle cx="72" cy="26" r="2.2" fill="#F8D47C" opacity="0.9" />
+            </svg>
+          </div>
+        </div>
+
+        <p class="font-script text-3xl text-center mb-1" style="color: var(--accent);">Selamat Datang di</p>
+        <h1 class="font-serif text-3xl sm:text-4xl font-semibold text-center leading-tight mb-2">
+          Taman Rahasia Thumbelina
+        </h1>
+        <p class="text-sm text-center mb-6 leading-relaxed" style="color: var(--text-soft);">
+          Ada buket besar yang menunggu mekar di balik gerbang ini. Sebutkan kata kuncinya dulu ya ✨
+        </p>
+
+        <form id="nameForm" class="space-y-4" novalidate>
+          <div>
+            <label for="nameInput" class="block text-sm font-semibold mb-2 text-center">
+              Nama sayang aku untuk kamu
+            </label>
+            <input id="nameInput" type="text" autocomplete="off" placeholder="Ketik di sini..."
+              class="fairy-input w-full px-4 py-3.5 min-h-[50px] rounded-2xl border border-pink-200/80 bg-white/80 text-center text-base font-semibold text-[#482e3d] placeholder:text-rose-900/40 transition" />
+          </div>
+          <button type="submit"
+            class="w-full py-3.5 px-6 min-h-[50px] rounded-2xl text-white font-semibold text-base shadow-lg hover:scale-[1.02] active:scale-[0.98] transition cursor-pointer"
+            style="background: linear-gradient(135deg, #e0829d 0%, #c95f7d 100%);">
+            Masuk ke Taman ✨
+          </button>
+        </form>
+
+        <div id="nameFeedback" aria-live="polite"
+          class="hidden mt-4 rounded-2xl bg-rose-100/85 border border-rose-200 px-4 py-3 text-sm text-center font-medium text-rose-800 leading-relaxed">
+        </div>
+
+        <div class="mt-5 text-center">
+          <button id="nameHintBtn" type="button"
+            class="text-xs font-semibold underline decoration-dotted underline-offset-4 opacity-75 hover:opacity-100 transition cursor-pointer min-h-[36px] px-2"
+            style="color: var(--text-soft);">
+            Butuh petunjuk?
+          </button>
+          <p id="nameHintText" class="hidden mt-1.5 text-xs italic" style="color: var(--text-soft);">
+            Yang selalu bikin hati tenang kayak langit luas...
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= STAGE 2: 3 INTERACTIVE QUESTIONS ================= -->
+    <section id="stage2" class="hidden w-full max-w-lg">
+      <!-- 3 Blooming SVG Thumbelina Buds Progress Bar -->
+      <div class="flex flex-col items-center mb-5">
+        <div class="flex items-center gap-4 sm:gap-7 mb-2">
+          <div id="bud1" class="progress-bud w-14 h-14 relative flex items-center justify-center">
+            <svg viewBox="0 0 60 60" class="w-full h-full">
+              <path d="M30 52 L30 34" stroke="#4E8062" stroke-width="2.8" stroke-linecap="round" />
+              <g class="bud-closed">
+                <path d="M30 14 C21 23, 21 33, 30 39 C39 33, 39 23, 30 14Z" fill="#F2BAC8" />
+              </g>
+              <g class="bud-bloom">
+                <circle cx="30" cy="24" r="16" fill="#F8D47C" opacity="0.35" />
+                <circle cx="30" cy="14" r="7.5" fill="#F7AEC2" />
+                <circle cx="21" cy="23" r="7.5" fill="#F493AE" />
+                <circle cx="39" cy="23" r="7.5" fill="#F493AE" />
+                <circle cx="24" cy="32" r="7" fill="#F9C1CF" />
+                <circle cx="36" cy="32" r="7" fill="#F9C1CF" />
+                <circle cx="30" cy="24" r="5.5" fill="#FFE082" />
+              </g>
+            </svg>
+          </div>
+          <span class="w-8 h-0.5 rounded-full bg-rose-300/60"></span>
+          <div id="bud2" class="progress-bud w-14 h-14 relative flex items-center justify-center">
+            <svg viewBox="0 0 60 60" class="w-full h-full">
+              <path d="M30 52 L30 34" stroke="#4E8062" stroke-width="2.8" stroke-linecap="round" />
+              <g class="bud-closed">
+                <path d="M30 14 C21 23, 21 33, 30 39 C39 33, 39 23, 30 14Z" fill="#F2BAC8" />
+              </g>
+              <g class="bud-bloom">
+                <circle cx="30" cy="24" r="16" fill="#F8D47C" opacity="0.35" />
+                <circle cx="30" cy="14" r="7.5" fill="#E3C1F5" />
+                <circle cx="21" cy="23" r="7.5" fill="#D5A6EE" />
+                <circle cx="39" cy="23" r="7.5" fill="#D5A6EE" />
+                <circle cx="24" cy="32" r="7" fill="#EED4FA" />
+                <circle cx="36" cy="32" r="7" fill="#EED4FA" />
+                <circle cx="30" cy="24" r="5.5" fill="#FFE082" />
+              </g>
+            </svg>
+          </div>
+          <span class="w-8 h-0.5 rounded-full bg-rose-300/60"></span>
+          <div id="bud3" class="progress-bud w-14 h-14 relative flex items-center justify-center">
+            <svg viewBox="0 0 60 60" class="w-full h-full">
+              <path d="M30 52 L30 34" stroke="#4E8062" stroke-width="2.8" stroke-linecap="round" />
+              <g class="bud-closed">
+                <path d="M30 14 C21 23, 21 33, 30 39 C39 33, 39 23, 30 14Z" fill="#F2BAC8" />
+              </g>
+              <g class="bud-bloom">
+                <circle cx="30" cy="24" r="16" fill="#F8D47C" opacity="0.45" />
+                <circle cx="30" cy="14" r="7.5" fill="#FFD1BA" />
+                <circle cx="21" cy="23" r="7.5" fill="#F9AE96" />
+                <circle cx="39" cy="23" r="7.5" fill="#F9AE96" />
+                <circle cx="24" cy="32" r="7" fill="#FFE0CF" />
+                <circle cx="36" cy="32" r="7" fill="#FFE0CF" />
+                <circle cx="30" cy="24" r="5.5" fill="#FFE082" />
+              </g>
+            </svg>
+          </div>
+        </div>
+        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs font-semibold shadow-sm"
+          style="background: var(--pill-bg); color: var(--text-main);">
+          <span>🌸</span>
+          <span id="stepBadge">Pertanyaan 1 dari 3 • Untuk Angkasaku</span>
+        </div>
+      </div>
+
+      <!-- Quiz Card -->
+      <div id="quizCard" class="glass-card rounded-[2rem] p-6 sm:p-9 shadow-fairy relative overflow-hidden">
+        <p class="font-script text-2xl sm:text-3xl text-center mb-1" style="color: var(--accent);">
+          Pertanyaan Kecil
+        </p>
+        <h2 id="questionTitle" class="font-serif text-2xl sm:text-3xl font-semibold text-center leading-snug mb-6">
+          Kapan tanggal jadian kita ?
+        </h2>
+
+        <!-- Form for Q1 & Q2 -->
+        <form id="quizForm" class="space-y-4" novalidate>
+          <input id="quizInput" type="text" autocomplete="off" placeholder="Contoh: 12 Mei 2023"
+            class="fairy-input w-full px-4 py-3.5 min-h-[50px] rounded-2xl border border-pink-200/80 bg-white/80 text-center text-base font-semibold text-[#482e3d] placeholder:text-rose-900/40 transition" />
+          <button type="submit"
+            class="w-full py-3.5 px-6 min-h-[50px] rounded-2xl text-white font-semibold text-base shadow-lg hover:scale-[1.02] active:scale-[0.98] transition cursor-pointer"
+            style="background: linear-gradient(135deg, #e0829d 0%, #c95f7d 100%);">
+            Kirim Jawaban
+          </button>
+        </form>
+
+        <!-- Question 3 Playful Arena (Janji! vs runaway Mager ah...) -->
+        <div id="q3Arena"
+          class="hidden relative w-full h-44 sm:h-48 rounded-2xl border border-dashed border-rose-300/60 bg-white/25 overflow-hidden flex items-center justify-center">
+          <div id="dodgeBubble"
+            class="hidden absolute top-2.5 left-1/2 -translate-x-1/2 z-20 px-3.5 py-1.5 rounded-full bg-rose-100/95 border border-rose-200 text-rose-800 text-xs font-semibold shadow-sm whitespace-nowrap max-w-[92%] truncate">
+          </div>
+
+          <button id="promiseYesBtn" type="button"
+            class="z-10 px-8 py-3.5 min-h-[50px] rounded-2xl text-white font-bold text-base shadow-lg hover:brightness-105 active:scale-95 transition-all duration-200 cursor-pointer"
+            style="background: linear-gradient(135deg, #e0829d 0%, #c95f7d 100%);">
+            Janji!
+          </button>
+
+          <button id="dodgeNoBtn" type="button"
+            class="absolute z-20 px-4 py-2.5 min-h-[42px] rounded-full text-xs sm:text-sm font-semibold border border-rose-300 bg-white/85 text-rose-700 shadow-md transition-all duration-200 cursor-pointer whitespace-nowrap"
+            style="right: 14px; bottom: 14px;">
+            Mager ah...
+          </button>
+        </div>
+
+        <div id="quizFeedback" aria-live="polite"
+          class="hidden mt-4 rounded-2xl px-4 py-3 text-sm text-center font-medium leading-relaxed"></div>
+      </div>
+    </section>
+
+    <!-- ================= CURTAIN TRANSITION ================= -->
+    <section id="stageTransition" class="hidden w-full max-w-lg text-center px-4">
+      <div class="animate-float mb-5 flex justify-center relative">
+        <div class="w-24 h-24 rounded-full bg-amber-200/60 blur-lg absolute"></div>
+        <svg viewBox="0 0 100 100" class="w-24 h-24 relative z-10">
+          <circle cx="50" cy="50" r="20" fill="#F8D47C" opacity="0.82" />
+          <path d="M50 8 L58 40 L90 50 L58 60 L50 92 L42 60 L10 50 L42 40 Z" fill="#FFF9E6" />
+        </svg>
+      </div>
+      <h2 class="font-serif text-3xl sm:text-4xl font-semibold italic mb-2">
+        Memekarkan taman Thumbelina raksasa untuk Angkasaku...
+      </h2>
+      <p class="text-sm opacity-80">Satu, dua, tiga... rasakan hangatnya ✨</p>
+    </section>
+
+    <!-- ================= STAGE 3: MASSIVE WIDE THUMBELINA BOUQUET & LETTER ================= -->
+    <section id="stage3" class="hidden w-full max-w-[1220px] mx-auto flex flex-col items-center">
+      <!-- Delicate Hero Header -->
+      <div class="text-center mb-1 sm:mb-2 px-2">
+        <p class="font-script text-3xl sm:text-5xl leading-tight" style="color: var(--accent);">
+          For My Dearest Angkasaku ✨
+        </p>
+        <p class="text-xs sm:text-sm opacity-80 mt-0.5">
+          Sentuh atau klik bunga mana pun untuk sedikit bisikan semangat 🌸
+        </p>
+      </div>
+
+      <!-- MASSIVE PANORAMIC BOUQUET (viewBox="0 0 1200 800") -->
+      <div id="bouquetWrapper"
+        class="relative w-full max-w-[1160px] mx-auto select-none transition-transform duration-200 ease-out">
+        <!-- Soft Wide Aura Behind Bouquet -->
+        <div
+          class="absolute top-[14%] left-1/2 -translate-x-1/2 w-[78%] h-[62%] rounded-full bg-amber-200/30 blur-3xl pointer-events-none aura-pulse">
+        </div>
+
+        <svg id="thumbelinaBouquet" viewBox="0 0 1200 800"
+          class="w-full h-auto bouquet-svg-filter bouquet-bloom overflow-visible" role="img"
+          aria-label="Buket bunga Thumbelina raksasa yang lebar dan penuh untuk Angkasaku">
+          <defs>
+            <!-- Paper wrap gradients -->
+            <linearGradient id="paperBackGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#F7E8D8" />
+              <stop offset="100%" stop-color="#DCBE9F" />
+            </linearGradient>
+            <linearGradient id="paperFrontL" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#FFF9F1" />
+              <stop offset="100%" stop-color="#E7CEB6" />
+            </linearGradient>
+            <linearGradient id="paperFrontR" x1="100%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#FFF4E8" />
+              <stop offset="100%" stop-color="#DFC2A6" />
+            </linearGradient>
+
+            <!-- Silk Ribbon gradients -->
+            <linearGradient id="ribbonSilk" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#F9C1D1" />
+              <stop offset="48%" stop-color="#E3829E" />
+              <stop offset="100%" stop-color="#BF5877" />
+            </linearGradient>
+            <linearGradient id="ribbonGold" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#F8E2B0" />
+              <stop offset="50%" stop-color="#F2C86B" />
+              <stop offset="100%" stop-color="#F8E2B0" />
+            </linearGradient>
+
+            <!-- Foliage gradients -->
+            <linearGradient id="leafEmerald" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#8FC09E" />
+              <stop offset="100%" stop-color="#3E6E54" />
+            </linearGradient>
+            <linearGradient id="leafSage" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#B8D9B8" />
+              <stop offset="100%" stop-color="#5E8F71" />
+            </linearGradient>
+            <linearGradient id="leafDeep" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#6DA182" />
+              <stop offset="100%" stop-color="#2D5742" />
+            </linearGradient>
+
+            <!-- Hero Thumbelina Flower gradients -->
+            <radialGradient id="thumbAura" cx="50%" cy="55%" r="55%">
+              <stop offset="0%" stop-color="#FFFBE0" />
+              <stop offset="48%" stop-color="#FAD489" stop-opacity="0.72" />
+              <stop offset="100%" stop-color="#FAD489" stop-opacity="0" />
+            </radialGradient>
+            <linearGradient id="heroPetalOuter" x1="50%" y1="0%" x2="50%" y2="100%">
+              <stop offset="0%" stop-color="#FFE6ED" />
+              <stop offset="50%" stop-color="#F7A4BC" />
+              <stop offset="100%" stop-color="#CE5E80" />
+            </linearGradient>
+            <linearGradient id="heroPetalMid" x1="50%" y1="0%" x2="50%" y2="100%">
+              <stop offset="0%" stop-color="#FFF4EC" />
+              <stop offset="52%" stop-color="#FFC2B4" />
+              <stop offset="100%" stop-color="#E67D9A" />
+            </linearGradient>
+            <linearGradient id="heroPetalInner" x1="50%" y1="0%" x2="50%" y2="100%">
+              <stop offset="0%" stop-color="#FFFDF8" />
+              <stop offset="60%" stop-color="#FFDCE5" />
+              <stop offset="100%" stop-color="#F49DB6" />
+            </linearGradient>
+
+            <!-- Peony / Tulip / Secondary flower gradients -->
+            <radialGradient id="peonyPink" cx="50%" cy="40%" r="65%">
+              <stop offset="0%" stop-color="#FFF0F4" />
+              <stop offset="55%" stop-color="#F7B0C4" />
+              <stop offset="100%" stop-color="#D46688" />
+            </radialGradient>
+            <radialGradient id="peonyCoral" cx="50%" cy="40%" r="65%">
+              <stop offset="0%" stop-color="#FFF5ED" />
+              <stop offset="55%" stop-color="#FFC2AA" />
+              <stop offset="100%" stop-color="#E37B67" />
+            </radialGradient>
+            <radialGradient id="rosetteCream" cx="50%" cy="45%" r="65%">
+              <stop offset="0%" stop-color="#FFFDF4" />
+              <stop offset="60%" stop-color="#FDE3B8" />
+              <stop offset="100%" stop-color="#E7AE7A" />
+            </radialGradient>
+            <radialGradient id="skyBlueGlow" cx="50%" cy="45%" r="65%">
+              <stop offset="0%" stop-color="#F2F8FF" />
+              <stop offset="55%" stop-color="#A6CBF7" />
+              <stop offset="100%" stop-color="#5E8FD1" />
+            </radialGradient>
+            <radialGradient id="lilacGlow" cx="50%" cy="45%" r="65%">
+              <stop offset="0%" stop-color="#FBF5FF" />
+              <stop offset="55%" stop-color="#D8B6F5" />
+              <stop offset="100%" stop-color="#9A6AC6" />
+            </radialGradient>
+          </defs>
+
+          <!-- LAYER 1: Wide Back Parchment Wrap (x=280..920) -->
+          <g id="layerWrapBack" class="bloom-wrap" style="animation-delay:0.05s;">
+            <path d="M295 450 L600 265 L905 450 L740 765 L460 765 Z" fill="url(#paperBackGrad)" stroke="#CDAE90"
+              stroke-width="2" />
+            <path d="M210 470 L390 310 L600 500 L445 760 Z" fill="#F3DEC9" opacity="0.96" />
+            <path d="M990 470 L810 310 L600 500 L755 760 Z" fill="#EBD0B6" opacity="0.96" />
+            <!-- Delicate scalloped lace inner rim -->
+            <path d="M265 442 Q360 350 470 305 Q600 255 730 305 Q840 350 935 442" fill="none" stroke="#FFFDF9"
+              stroke-width="5" stroke-dasharray="6 9" stroke-linecap="round" opacity="0.72" />
+          </g>
+
+          <!-- LAYER 2: Wide Fanning Foliage, Eucalyptus, Ferns & Trailing Ivy (populated procedurally) -->
+          <g id="layerBackFoliage" class="sway-c"></g>
+
+          <!-- LAYER 3: Tall Lavender Spikes & Cascading Lily-of-the-Valley Bells -->
+          <g id="layerStemsAndBells" class="sway-b"></g>
+
+          <!-- LAYER 4: Secondary Wide-Spread Blooms (10+ medium-large flowers) -->
+          <g id="layerSecondaryFlowers" class="sway-a"></g>
+
+          <!-- LAYER 5: Hero Giant Blooms (7 huge layered flowers + Signature Thumbelina Fairy Bloom) -->
+          <g id="layerHeroFlowers" class="sway-b"></g>
+
+          <!-- LAYER 6: Abundant Filler Blossoms (Baby's Breath, Forget-me-nots, Unopened Buds, Dew Drops) -->
+          <g id="layerFillers" class="sway-c"></g>
+
+          <!-- LAYER 7: Front Parchment Wrap & Lush Silk Bow with Flowing Ribbons -->
+          <g id="layerWrapFront" class="bloom-wrap" style="animation-delay:0.2s;">
+            <path d="M310 482 L600 570 L688 775 L512 775 Z" fill="url(#paperFrontL)" stroke="#DAC0A6"
+              stroke-width="1.8" />
+            <path d="M890 482 L600 570 L512 775 L688 775 Z" fill="url(#paperFrontR)" stroke="#D0B396" stroke-width="1.8"
+              opacity="0.96" />
+            <path d="M512 775 L688 775 L655 796 L545 796 Z" fill="#CFAF92" />
+            <!-- Lush Ribbon Tails sweeping wide left & right -->
+            <path d="M578 608 C500 660, 420 698, 355 742 L386 734 L398 756 C468 708, 535 668, 594 618Z"
+              fill="url(#ribbonSilk)" />
+            <path d="M622 608 C700 660, 780 698, 845 742 L814 734 L802 756 C732 708, 665 668, 606 618Z"
+              fill="url(#ribbonSilk)" />
+            <!-- Ribbon Waist Band -->
+            <rect x="498" y="582" width="204" height="32" rx="16" fill="url(#ribbonSilk)" />
+            <rect x="498" y="594" width="204" height="6" rx="3" fill="url(#ribbonGold)" opacity="0.55" />
+            <!-- Bow Loops -->
+            <path d="M586 598 C500 530, 452 586, 514 624 C544 642, 574 620, 586 598Z" fill="url(#ribbonSilk)" />
+            <path d="M614 598 C700 530, 748 586, 686 624 C656 642, 626 620, 614 598Z" fill="url(#ribbonSilk)" />
+            <path d="M578 598 C525 560, 495 590, 530 612" fill="none" stroke="#FFE3EB" stroke-width="2"
+              opacity="0.65" />
+            <path d="M622 598 C675 560, 705 590, 670 612" fill="none" stroke="#FFE3EB" stroke-width="2"
+              opacity="0.65" />
+            <!-- Knot -->
+            <circle cx="600" cy="598" r="22" fill="#DE7694" stroke="#F8C8D6" stroke-width="3" />
+          </g>
+
+          <!-- LAYER 8: 5 Animated Fluttering Pastel Butterflies -->
+          <g id="layerButterflies">
+            <g class="bf-path-1">
+              <g transform="translate(175, 250) scale(1.15)">
+                <path class="b-wing" d="M0 0 C-22 -24, -36 -4, -14 10 C-26 26, -6 32, 0 10Z" fill="#FFE0EC"
+                  stroke="#E08FA8" stroke-width="1.3" />
+                <path class="b-wing" d="M0 0 C22 -24, 36 -4, 14 10 C26 26, 6 32, 0 10Z" fill="#FFE0EC" stroke="#E08FA8"
+                  stroke-width="1.3" />
+                <ellipse cx="0" cy="5" rx="2.8" ry="9" fill="#734C5C" />
+              </g>
+            </g>
+            <g class="bf-path-2">
+              <g transform="translate(1025, 265) scale(1.1)">
+                <path class="b-wing" d="M0 0 C-22 -24, -36 -4, -14 10 C-26 26, -6 32, 0 10Z" fill="#FDECB8"
+                  stroke="#DFAF52" stroke-width="1.3" />
+                <path class="b-wing" d="M0 0 C22 -24, 36 -4, 14 10 C26 26, 6 32, 0 10Z" fill="#FDECB8" stroke="#DFAF52"
+                  stroke-width="1.3" />
+                <ellipse cx="0" cy="5" rx="2.8" ry="9" fill="#735830" />
+              </g>
+            </g>
+            <g class="bf-path-3">
+              <g transform="translate(465, 118) scale(0.92)">
+                <path class="b-wing" d="M0 0 C-22 -24, -36 -4, -14 10 C-26 26, -6 32, 0 10Z" fill="#E6D8FA"
+                  stroke="#A682CF" stroke-width="1.3" />
+                <path class="b-wing" d="M0 0 C22 -24, 36 -4, 14 10 C26 26, 6 32, 0 10Z" fill="#E6D8FA" stroke="#A682CF"
+                  stroke-width="1.3" />
+                <ellipse cx="0" cy="5" rx="2.4" ry="8" fill="#5A4573" />
+              </g>
+            </g>
+            <g class="bf-path-4">
+              <g transform="translate(765, 130) scale(0.95)">
+                <path class="b-wing" d="M0 0 C-22 -24, -36 -4, -14 10 C-26 26, -6 32, 0 10Z" fill="#DCEEFF"
+                  stroke="#7AA5D4" stroke-width="1.3" />
+                <path class="b-wing" d="M0 0 C22 -24, 36 -4, 14 10 C26 26, 6 32, 0 10Z" fill="#DCEEFF" stroke="#7AA5D4"
+                  stroke-width="1.3" />
+                <ellipse cx="0" cy="5" rx="2.4" ry="8" fill="#3D5978" />
+              </g>
+            </g>
+            <g class="bf-path-5">
+              <g transform="translate(295, 445) scale(0.86)">
+                <path class="b-wing" d="M0 0 C-22 -24, -36 -4, -14 10 C-26 26, -6 32, 0 10Z" fill="#FFE6D4"
+                  stroke="#E0946E" stroke-width="1.3" />
+                <path class="b-wing" d="M0 0 C22 -24, 36 -4, 14 10 C26 26, 6 32, 0 10Z" fill="#FFE6D4" stroke="#E0946E"
+                  stroke-width="1.3" />
+                <ellipse cx="0" cy="5" rx="2.4" ry="8" fill="#754E3A" />
+              </g>
+            </g>
+          </g>
+        </svg>
+      </div>
+
+      <!-- Compact Floating Toolbar Directly Under Bouquet -->
+      <div
+        class="glass-card rounded-3xl p-2.5 sm:p-3 mt-3 sm:mt-4 shadow-fairy flex flex-wrap items-center justify-center gap-2 sm:gap-2.5 max-w-3xl">
+        <button id="replayBtn" type="button"
+          class="px-4 py-2.5 min-h-[44px] rounded-2xl text-xs sm:text-sm font-semibold hover:scale-105 active:scale-95 transition cursor-pointer"
+          style="background: var(--pill-bg); color: var(--text-main);">
+          Mekarkan Ulang 🔄
+        </button>
+        <button id="petalShowerBtn" type="button"
+          class="px-4 py-2.5 min-h-[44px] rounded-2xl text-xs sm:text-sm font-semibold hover:scale-105 active:scale-95 transition cursor-pointer"
+          style="background: var(--pill-bg); color: var(--text-main);">
+          Hujan Kelopak 🌸
+        </button>
+        <button id="toggleLetterBtn" type="button"
+          class="px-5 py-2.5 min-h-[44px] rounded-2xl text-white text-xs sm:text-sm font-semibold shadow-md hover:scale-105 active:scale-95 transition cursor-pointer"
+          style="background: linear-gradient(135deg, #e0829d 0%, #c95f7d 100%);">
+          Buka Surat 💌
+        </button>
+
+        <!-- Theme Pills -->
+        <div class="flex items-center gap-1 p-1 rounded-2xl" style="background: var(--pill-bg);">
+          <button type="button" data-set-theme="pagi"
+            class="theme-pill px-3 py-1.5 min-h-[36px] rounded-xl text-xs font-semibold transition cursor-pointer"
+            style="color: var(--text-main);">Pagi</button>
+          <button type="button" data-set-theme="senja"
+            class="theme-pill theme-pill-active px-3 py-1.5 min-h-[36px] rounded-xl text-xs font-semibold transition cursor-pointer"
+            style="color: var(--text-main);">Senja</button>
+          <button type="button" data-set-theme="malam"
+            class="theme-pill px-3 py-1.5 min-h-[36px] rounded-xl text-xs font-semibold transition cursor-pointer"
+            style="color: var(--text-main);">Malam</button>
+        </div>
+
+        <button id="toolbarSoundBtn" type="button"
+          class="px-3.5 py-2.5 min-h-[44px] rounded-2xl text-xs sm:text-sm font-semibold hover:scale-105 active:scale-95 transition cursor-pointer"
+          style="background: var(--pill-bg); color: var(--text-main);">
+          <span class="sound-icon">🔇</span> Suara
+        </button>
+      </div>
+
+      <!-- HEIRLOOM BOTANICAL LETTER CARD (Sincere English, contains "Angkasaku") -->
+      <article id="letterCard"
+        class="hidden w-full max-w-2xl mx-auto mt-6 letter-paper rounded-[2rem] p-6 sm:p-10 shadow-fairy relative overflow-hidden stage-enter">
+        <!-- Corner flourishes -->
+        <svg class="absolute top-2 left-2 w-16 h-16 opacity-35 pointer-events-none" viewBox="0 0 60 60" fill="none">
+          <path d="M4 56 C8 28, 28 8, 56 4" stroke="#9BB59E" stroke-width="1.8" />
+          <circle cx="30" cy="14" r="3" fill="#F4B6C2" />
+        </svg>
+        <svg class="absolute bottom-2 right-2 w-16 h-16 opacity-35 rotate-180 pointer-events-none" viewBox="0 0 60 60"
+          fill="none">
+          <path d="M4 56 C8 28, 28 8, 56 4" stroke="#9BB59E" stroke-width="1.8" />
+          <circle cx="30" cy="14" r="3" fill="#F4B6C2" />
+        </svg>
+
+        <div class="flex items-center justify-between gap-2 mb-5">
+          <span class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full text-xs font-semibold"
+            style="background: var(--pill-bg); color: var(--accent);">
+            🌷 A Little Note for Angkasaku
+          </span>
+          <div class="flex items-center gap-2">
+            <button id="skipLetterBtn" type="button"
+              class="text-xs font-semibold underline decoration-dotted underline-offset-4 opacity-75 hover:opacity-100 cursor-pointer min-h-[36px] px-2"
+              style="color: var(--text-soft);">
+              Tampilkan semua
+            </button>
+            <button id="closeLetterBtn" type="button" aria-label="Tutup surat"
+              class="w-9 h-9 rounded-full flex items-center justify-center text-sm opacity-75 hover:opacity-100 transition cursor-pointer"
+              style="background: var(--pill-bg); color: var(--text-main);">
+              ✕
+            </button>
+          </div>
+        </div>
+
+        <div class="font-serif text-lg sm:text-[1.28rem] leading-relaxed space-y-4">
+          <p class="letter-line font-semibold italic text-2xl sm:text-3xl" style="color: var(--accent);">
+            My dearest Angkasaku,
+          </p>
+          <p class="letter-line">
+            I built this little Thumbelina garden for you because I wanted to hand you something bright whenever the
+            days feel heavy. Between every late night, every draft, and every exhausting round of thesis revisions,
+            please don't forget how genuinely proud I am of the way you keep showing up.
+          </p>
+          <p class="letter-line">
+            Ever since April 27, 2024, you've been my calmest place in the middle of a noisy world. I still feel so
+            grateful that someone born on May 6, 2005 exists bringing warmth, quiet strength, and laughter into ordinary
+            days.
+          </p>
+          <p class="letter-line">
+            Whenever your thesis feels overwhelming, come back to this bouquet for a second, take a deep breath, and
+            remember that you never have to carry everything all at once. Rest when you need to, celebrate the small
+            wins, and keep blooming at your own pace.
+          </p>
+          <p class="letter-line">
+            Thank you for being you, Angkasaku. Wishing you brighter mornings, softer evenings, and all the happiness
+            your heart can hold.
+          </p>
+          <p class="letter-line font-script text-2xl sm:text-3xl pt-2 text-right" style="color: var(--accent);">
+            Always rooting for you. ✨
+          </p>
+        </div>
+
+        <div class="mt-6 pt-4 border-t border-rose-200/40 flex justify-center">
+          <button id="restartAllBtn" type="button"
+            class="text-xs font-semibold opacity-70 hover:opacity-100 underline underline-offset-4 cursor-pointer min-h-[36px] px-3"
+            style="color: var(--text-soft);">
+            Ulang dari Awal
+          </button>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <script>
+    (() => {
+      const SVG_NS = 'http://www.w3.org/2000/svg';
+      function el(tag, attrs = {}, parent = null) {
+        const node = document.createElementNS(SVG_NS, tag);
+        for (const [k, v] of Object.entries(attrs)) node.setAttribute(k, v);
+        if (parent) parent.appendChild(node);
+        return node;
+      }
+
+      // ============================================================
+      // 1. WEB AUDIO API (Gentle Music Box & Pentatonic Harp Chimes)
+      // ============================================================
+      let audioCtx = null;
+      let soundEnabled = false;
+      let musicTimer = null;
+
+      function ensureAudio() {
+        if (!audioCtx) {
+          const AC = window.AudioContext || window.webkitAudioContext;
+          if (AC) audioCtx = new AC();
+        }
+        if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume().catch(() => { });
+      }
+
+      function playChime(freq = 523.25, duration = 0.85, vol = 0.065) {
+        if (!soundEnabled || !audioCtx) return;
+        const now = audioCtx.currentTime;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(freq, now);
+        gain.gain.setValueAtTime(0.0001, now);
+        gain.gain.exponentialRampToValueAtTime(vol, now + 0.028);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start(now);
+        osc.stop(now + duration + 0.05);
+      }
+
+      function playArpeggio(notes = [523.25, 659.25, 783.99, 1046.5], step = 0.085) {
+        if (!soundEnabled) return;
+        ensureAudio();
+        notes.forEach((n, i) => setTimeout(() => playChime(n, 0.95, 0.06), i * step * 1000));
+      }
+
+      const melody = [523.25, 659.25, 783.99, 659.25, 587.33, 739.99, 880, 739.99, 523.25, 659.25, 1046.5, 880];
+      let melodyIdx = 0;
+      function toggleSound() {
+        soundEnabled = !soundEnabled;
+        document.querySelectorAll('.sound-icon').forEach((s) => (s.textContent = soundEnabled ? '🎵' : '🔇'));
+        if (soundEnabled) {
+          ensureAudio();
+          playArpeggio([523.25, 659.25, 783.99], 0.08);
+          musicTimer = setInterval(() => {
+            playChime(melody[melodyIdx % melody.length], 1.4, 0.028);
+            melodyIdx++;
+          }, 1150);
+        } else {
+          clearInterval(musicTimer);
+          musicTimer = null;
+        }
+      }
+      document.getElementById('cornerSoundBtn').addEventListener('click', toggleSound);
+      document.getElementById('toolbarSoundBtn').addEventListener('click', toggleSound);
+
+      // ============================================================
+      // 2. 3-MODE LIGHTING SWITCHER (Pagi / Senja / Malam)
+      // ============================================================
+      const themes = [
+        { id: 'pagi', label: 'Pagi', icon: '🌤️' },
+        { id: 'senja', label: 'Senja', icon: '🌇' },
+        { id: 'malam', label: 'Malam', icon: '🌙' },
+      ];
+      let themeIdx = 1;
+      function applyTheme(id) {
+        const found = themes.findIndex((t) => t.id === id);
+        if (found >= 0) themeIdx = found;
+        const t = themes[themeIdx];
+        document.body.setAttribute('data-theme', t.id);
+        document.getElementById('cornerThemeIcon').textContent = t.icon;
+        document.getElementById('cornerThemeLabel').textContent = t.label;
+        document.querySelectorAll('.theme-pill').forEach((btn) => {
+          btn.classList.toggle('theme-pill-active', btn.dataset.setTheme === t.id);
+        });
+        playChime(659.25, 0.45, 0.045);
+      }
+      document.getElementById('cornerThemeBtn').addEventListener('click', () => {
+        applyTheme(themes[(themeIdx + 1) % themes.length].id);
+      });
+      document.querySelectorAll('.theme-pill').forEach((btn) => {
+        btn.addEventListener('click', () => applyTheme(btn.dataset.setTheme));
+      });
+
+      // ============================================================
+      // 3. HIGH-DPI HTML5 CANVAS (Petals, Fairy Dust, Fireflies, Bursts)
+      // ============================================================
+      const canvas = document.getElementById('gardenCanvas');
+      const ctx = canvas.getContext('2d');
+      let cw = 0, ch = 0, dpr = 1;
+      function resizeCanvas() {
+        dpr = Math.min(window.devicePixelRatio || 1, 2);
+        cw = window.innerWidth;
+        ch = window.innerHeight;
+        canvas.width = cw * dpr;
+        canvas.height = ch * dpr;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+      window.addEventListener('resize', resizeCanvas);
+      resizeCanvas();
+
+      const cssVar = (n) => getComputedStyle(document.body).getPropertyValue(n).trim();
+      const fireflies = Array.from({ length: 34 }, () => ({
+        x: Math.random() * cw, y: Math.random() * ch,
+        r: Math.random() * 2.5 + 1.1,
+        vx: (Math.random() - 0.5) * 0.35, vy: (Math.random() - 0.5) * 0.35,
+        phase: Math.random() * Math.PI * 2,
+      }));
+      const petals = Array.from({ length: 24 }, () => ({
+        x: Math.random() * cw, y: Math.random() * ch,
+        s: Math.random() * 6 + 5,
+        vx: (Math.random() - 0.5) * 0.55, vy: Math.random() * 0.8 + 0.4,
+        rot: Math.random() * Math.PI * 2, vrot: (Math.random() - 0.5) * 0.03,
+        c: Math.floor(Math.random() * 3),
+      }));
+      const bursts = [];
+
+      function spawnBurst(x, y, count = 20) {
+        const fc = cssVar('--firefly-rgb') || '255, 222, 128';
+        const p1 = cssVar('--petal-a') || '247, 178, 198';
+        const p2 = cssVar('--petal-b') || '255, 221, 196';
+        for (let i = 0; i < count; i++) {
+          const ang = Math.random() * Math.PI * 2;
+          const spd = Math.random() * 4.8 + 1.4;
+          bursts.push({
+            x, y, vx: Math.cos(ang) * spd, vy: Math.sin(ang) * spd - 1,
+            life: 1, decay: Math.random() * 0.017 + 0.013,
+            s: Math.random() * 5 + 2.8, rot: Math.random() * Math.PI * 2,
+            isPetal: i % 2 === 0,
+            color: i % 3 === 0 ? fc : i % 2 === 0 ? p1 : p2,
+          });
+        }
+      }
+
+      function triggerPetalShower() {
+        for (let i = 0; i < 48; i++) {
+          bursts.push({
+            x: Math.random() * cw, y: -20 - Math.random() * 140,
+            vx: (Math.random() - 0.5) * 2.2, vy: Math.random() * 2.8 + 1.8,
+            life: 1, decay: Math.random() * 0.0045 + 0.003,
+            s: Math.random() * 7 + 5, rot: Math.random() * Math.PI * 2,
+            isPetal: true,
+            color: i % 3 === 0 ? cssVar('--petal-c') : i % 2 === 0 ? cssVar('--petal-a') : cssVar('--petal-b'),
+          });
+        }
+        playArpeggio([659.25, 783.99, 987.77, 1174.66], 0.07);
+      }
+
+      document.addEventListener('pointerdown', (e) => {
+        spawnBurst(e.clientX, e.clientY, 10);
+      });
+
+      function tickCanvas() {
+        ctx.clearRect(0, 0, cw, ch);
+        const fc = cssVar('--firefly-rgb') || '255, 222, 128';
+        const pColors = [
+          cssVar('--petal-a') || '247, 178, 198',
+          cssVar('--petal-b') || '255, 221, 196',
+          cssVar('--petal-c') || '226, 200, 246',
+        ];
+        fireflies.forEach((f) => {
+          f.x += f.vx; f.y += f.vy; f.phase += 0.036;
+          if (f.x < -12) f.x = cw + 12; if (f.x > cw + 12) f.x = -12;
+          if (f.y < -12) f.y = ch + 12; if (f.y > ch + 12) f.y = -12;
+          const a = 0.25 + 0.7 * (0.5 + 0.5 * Math.sin(f.phase));
+          ctx.beginPath(); ctx.arc(f.x, f.y, f.r * 2.9, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(${fc}, ${a * 0.24})`; ctx.fill();
+          ctx.beginPath(); ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(${fc}, ${a})`; ctx.fill();
+        });
+        petals.forEach((p) => {
+          p.x += p.vx + Math.sin(p.rot) * 0.3; p.y += p.vy; p.rot += p.vrot;
+          if (p.y > ch + 22) { p.y = -22; p.x = Math.random() * cw; }
+          ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.rot);
+          ctx.beginPath(); ctx.ellipse(0, 0, p.s, p.s * 0.54, 0, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(${pColors[p.c]}, 0.62)`; ctx.fill(); ctx.restore();
+        });
+        for (let i = bursts.length - 1; i >= 0; i--) {
+          const b = bursts[i];
+          b.x += b.vx; b.y += b.vy; b.vy += 0.04; b.rot += 0.04; b.life -= b.decay;
+          if (b.life <= 0) { bursts.splice(i, 1); continue; }
+          ctx.save(); ctx.translate(b.x, b.y); ctx.rotate(b.rot); ctx.globalAlpha = Math.max(0, b.life);
+          if (b.isPetal) {
+            ctx.beginPath(); ctx.ellipse(0, 0, b.s, b.s * 0.55, 0, 0, Math.PI * 2);
+            ctx.fillStyle = `rgb(${b.color})`; ctx.fill();
+          } else {
+            ctx.beginPath(); ctx.arc(0, 0, b.s * 0.52, 0, Math.PI * 2);
+            ctx.fillStyle = `rgb(${b.color})`; ctx.fill();
+          }
+          ctx.restore();
+        }
+        requestAnimationFrame(tickCanvas);
+      }
+      tickCanvas();
+
+      // ============================================================
+      // 4. PROCEDURAL MASSIVE PANORAMIC THUMBELINA BOUQUET (25+ Flowers!)
+      // ============================================================
+      const whispers = [
+        'You make ordinary days bloom ✨',
+        '27 April 2024 — our sweetest start',
+        'May 6, 2005 — the world got brighter',
+        'Semangat terus skripsinya, Angkasaku!',
+        'Softest laugh in my universe',
+        "Take a breath, you're doing great",
+        'My calmest sky 🌷',
+        'Proud of every little step',
+        'Keep blooming at your own pace',
+        'Always rooting for you!',
+      ];
+      let whisperIdx = 0;
+      const whisperToast = document.getElementById('whisperToast');
+      let toastTimer = null;
+      function showWhisper(msg) {
+        whisperToast.textContent = msg;
+        whisperToast.classList.remove('opacity-0', '-translate-y-2');
+        whisperToast.classList.add('opacity-100', 'translate-y-0');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          whisperToast.classList.add('opacity-0', '-translate-y-2');
+          whisperToast.classList.remove('opacity-100', 'translate-y-0');
+        }, 2300);
+      }
+
+      function attachFlowerClick(node, customMsg = null) {
+        node.style.cursor = 'pointer';
+        node.addEventListener('click', (e) => {
+          e.stopPropagation();
+          node.classList.remove('flower-bounce');
+          void node.offsetWidth;
+          node.classList.add('flower-bounce');
+          spawnBurst(e.clientX, e.clientY, 22);
+          playChime(587.33 + Math.random() * 440, 0.55, 0.06);
+          showWhisper(customMsg || whispers[whisperIdx++ % whispers.length]);
+        });
+      }
+
+      function buildPanoramicBouquet() {
+        const foliageLayer = document.getElementById('layerBackFoliage');
+        const bellsLayer = document.getElementById('layerStemsAndBells');
+        const secLayer = document.getElementById('layerSecondaryFlowers');
+        const heroLayer = document.getElementById('layerHeroFlowers');
+        const fillerLayer = document.getElementById('layerFillers');
+
+        [foliageLayer, bellsLayer, secLayer, heroLayer, fillerLayer].forEach((g) => (g.innerHTML = ''));
+
+        // --- A. Wide Fanning Foliage extending x=60 to x=1140 ---
+        const leafAngles = [
+          { x: 600, y: 540, len: 490, ang: -74, w: 68, fill: 'url(#leafEmerald)' },
+          { x: 600, y: 540, len: 450, ang: -60, w: 62, fill: 'url(#leafSage)' },
+          { x: 600, y: 540, len: 430, ang: -42, w: 66, fill: 'url(#leafDeep)' },
+          { x: 600, y: 540, len: 400, ang: -24, w: 60, fill: 'url(#leafEmerald)' },
+          { x: 600, y: 540, len: 390, ang: 0, w: 64, fill: 'url(#leafSage)' },
+          { x: 600, y: 540, len: 400, ang: 24, w: 60, fill: 'url(#leafEmerald)' },
+          { x: 600, y: 540, len: 430, ang: 42, w: 66, fill: 'url(#leafDeep)' },
+          { x: 600, y: 540, len: 450, ang: 60, w: 62, fill: 'url(#leafSage)' },
+          { x: 600, y: 540, len: 490, ang: 74, w: 68, fill: 'url(#leafEmerald)' },
+        ];
+        leafAngles.forEach((lf, i) => {
+          const g = el('g', {
+            class: 'bloom-leaf',
+            style: `animation-delay:${0.06 + i * 0.04}s;`,
+            transform: `translate(${lf.x}, ${lf.y}) rotate(${lf.ang})`,
+          }, foliageLayer);
+          el('path', {
+            d: `M0 0 C-${lf.w} -${lf.len * 0.35}, -${lf.w * 0.85} -${lf.len * 0.78}, 0 -${lf.len} C${lf.w * 0.85} -${lf.len * 0.78}, ${lf.w} -${lf.len * 0.35}, 0 0Z`,
+            fill: lf.fill,
+          }, g);
+          el('path', { d: `M0 -8 L0 -${lf.len * 0.92}`, stroke: '#E9F5EC', 'stroke-width': 2.2, opacity: 0.45 }, g);
+        });
+
+        // Curved Eucalyptus & Trailing Ivy on both far flanks
+        [-1, 1].forEach((dir) => {
+          const g = el('g', { class: 'bloom-leaf', style: 'animation-delay:0.25s;' }, foliageLayer);
+          const dPath = `M${600 + dir * 130} 510 Q${600 + dir * 380} 410 ${600 + dir * 515} 525`;
+          el('path', { d: dPath, stroke: '#4A7A61', 'stroke-width': 4, fill: 'none', 'stroke-linecap': 'round' }, g);
+          for (let i = 1; i <= 7; i++) {
+            const t = i / 7;
+            const px = 600 + dir * (130 + t * 385);
+            const py = 510 - Math.sin(t * Math.PI) * 75 + t * 20;
+            el('ellipse', {
+              cx: px, cy: py - 14, rx: 18, ry: 12,
+              fill: i % 2 === 0 ? '#9DC5A8' : '#7BA988',
+              transform: `rotate(${dir * (-20 + i * 6)} ${px} ${py - 14})`,
+            }, g);
+            el('ellipse', {
+              cx: px, cy: py + 15, rx: 16, ry: 11,
+              fill: i % 2 === 0 ? '#B5D6BC' : '#6A9B79',
+              transform: `rotate(${dir * (25 - i * 5)} ${px} ${py + 15})`,
+            }, g);
+          }
+        });
+
+        // --- B. Lavender Spikes & Lily-of-the-Valley Bells ---
+        const lavSpikes = [
+          { x1: 420, y1: 430, x2: 265, y2: 120, color: '#B794E0' },
+          { x1: 495, y1: 380, x2: 405, y2: 72, color: '#C9A8EE' },
+          { x1: 705, y1: 380, x2: 795, y2: 72, color: '#C9A8EE' },
+          { x1: 780, y1: 430, x2: 935, y2: 120, color: '#B794E0' },
+        ];
+        lavSpikes.forEach((sp, idx) => {
+          const g = el('g', { class: 'bloom-filler', style: `animation-delay:${0.3 + idx * 0.08}s;` }, bellsLayer);
+          el('path', { d: `M${sp.x1} ${sp.y1} Q${(sp.x1 + sp.x2) / 2} ${(sp.y1 + sp.y2) / 2 - 40} ${sp.x2} ${sp.y2}`, stroke: '#5F8F6E', 'stroke-width': 3.5, fill: 'none', 'stroke-linecap': 'round' }, g);
+          for (let j = 0; j < 7; j++) {
+            const t = j / 7;
+            const bx = sp.x2 + (sp.x1 - sp.x2) * (t * 0.36);
+            const by = sp.y2 + (sp.y1 - sp.y2) * (t * 0.36);
+            el('ellipse', { cx: bx - 7, cy: by + 6, rx: 6, ry: 9.5, fill: sp.color, transform: `rotate(-22 ${bx - 7} ${by + 6})` }, g);
+            el('ellipse', { cx: bx + 7, cy: by + 10, rx: 6, ry: 9.5, fill: '#D9BEF6', transform: `rotate(22 ${bx + 7} ${by + 10})` }, g);
+          }
+        });
+
+        // Cascading Lily-of-the-Valley on left & right rims
+        [-1, 1].forEach((dir) => {
+          const g = el('g', { class: 'bloom-filler', style: 'animation-delay:0.45s;' }, bellsLayer);
+          const xStart = 600 + dir * 270;
+          const xEnd = 600 + dir * 490;
+          el('path', { d: `M${xStart} 430 Q${600 + dir * 410} 290 ${xEnd} 385`, stroke: '#5E8E6E', 'stroke-width': 3.2, fill: 'none' }, g);
+          for (let i = 0; i < 4; i++) {
+            const bx = xStart + dir * (65 + i * 44);
+            const by = 350 + i * 11;
+            el('path', {
+              d: `M${bx - 9} ${by} C${bx - 15} ${by + 16}, ${bx - 12} ${by + 28}, ${bx} ${by + 28} C${bx + 12} ${by + 28}, ${bx + 15} ${by + 16}, ${bx + 9} ${by}Z`,
+              fill: '#FFFDF8', stroke: '#E8DFD2', 'stroke-width': 1.2,
+            }, g);
+          }
+        });
+
+        // Helper: Layered Peony / Ranunculus / Rosette
+        function drawLayeredBlossom(parent, cx, cy, r, outerFill, innerFill, centerFill, petalsCount, delay, msg) {
+          const g = el('g', { class: 'bloom-flower', style: `animation-delay:${delay}s;` }, parent);
+          const inner = el('g', { transform: `translate(${cx}, ${cy})` }, g);
+          for (let i = 0; i < petalsCount; i++) {
+            const a = (360 / petalsCount) * i;
+            el('ellipse', {
+              cx: 0, cy: -r * 0.56, rx: r * 0.44, ry: r * 0.56,
+              fill: outerFill, opacity: 0.94,
+              transform: `rotate(${a})`,
+            }, inner);
+          }
+          const midCount = Math.max(6, petalsCount - 3);
+          for (let i = 0; i < midCount; i++) {
+            const a = (360 / midCount) * i + 18;
+            el('ellipse', {
+              cx: 0, cy: -r * 0.36, rx: r * 0.34, ry: r * 0.4,
+              fill: innerFill, opacity: 0.96,
+              transform: `rotate(${a})`,
+            }, inner);
+          }
+          el('circle', { cx: 0, cy: 0, r: r * 0.24, fill: centerFill }, inner);
+          el('circle', { cx: 0, cy: 0, r: r * 0.14, fill: '#FFF9DF', opacity: 0.8 }, inner);
+          attachFlowerClick(g, msg);
+        }
+
+        // Helper: Daisy / Cosmos / Anemone
+        function drawStarFlower(parent, cx, cy, r, petalColor, centerColor, count, delay, msg) {
+          const g = el('g', { class: 'bloom-flower', style: `animation-delay:${delay}s;` }, parent);
+          const inner = el('g', { transform: `translate(${cx}, ${cy})` }, g);
+          for (let i = 0; i < count; i++) {
+            const a = (360 / count) * i;
+            el('ellipse', { cx: 0, cy: -r * 0.62, rx: r * 0.24, ry: r * 0.52, fill: petalColor, transform: `rotate(${a})` }, inner);
+          }
+          el('circle', { cx: 0, cy: 0, r: r * 0.24, fill: centerColor }, inner);
+          attachFlowerClick(g, msg);
+        }
+
+        // --- C. Secondary Wide-Spread Blooms (12 vibrant flowers across left & right wings) ---
+        const secondaries = [
+          { type: 'layered', x: 185, y: 375, r: 58, f1: 'url(#skyBlueGlow)', f2: '#DCEEFF', fc: '#F8C95C', n: 8, d: 0.36 },
+          { type: 'layered', x: 1015, y: 375, r: 58, f1: 'url(#skyBlueGlow)', f2: '#DCEEFF', fc: '#F8C95C', n: 8, d: 0.38 },
+          { type: 'layered', x: 255, y: 268, r: 52, f1: 'url(#lilacGlow)', f2: '#F2E5FC', fc: '#F8D47C', n: 9, d: 0.42 },
+          { type: 'layered', x: 945, y: 268, r: 52, f1: 'url(#lilacGlow)', f2: '#F2E5FC', fc: '#F8D47C', n: 9, d: 0.44 },
+          { type: 'star', x: 145, y: 465, r: 46, pc: '#FFF7E0', cc: '#F4B942', n: 10, d: 0.48 },
+          { type: 'star', x: 1055, y: 465, r: 46, pc: '#FFF7E0', cc: '#F4B942', n: 10, d: 0.5 },
+          { type: 'star', x: 350, y: 185, r: 44, pc: '#FFD8CE', cc: '#D96F66', n: 8, d: 0.52 },
+          { type: 'star', x: 850, y: 185, r: 44, pc: '#FFD8CE', cc: '#D96F66', n: 8, d: 0.54 },
+          { type: 'layered', x: 330, y: 495, r: 50, f1: 'url(#peonyCoral)', f2: '#FFE7DC', fc: '#F8D47C', n: 10, d: 0.56 },
+          { type: 'layered', x: 870, y: 495, r: 50, f1: 'url(#peonyCoral)', f2: '#FFE7DC', fc: '#F8D47C', n: 10, d: 0.58 },
+          { type: 'star', x: 500, y: 145, r: 40, pc: '#FFF5F9', cc: '#F6C65B', n: 9, d: 0.6 },
+          { type: 'star', x: 700, y: 145, r: 40, pc: '#FFF5F9', cc: '#F6C65B', n: 9, d: 0.62 },
+        ];
+        secondaries.forEach((f) => {
+          if (f.type === 'layered') drawLayeredBlossom(secLayer, f.x, f.y, f.r, f.f1, f.f2, f.fc, f.n, f.d);
+          else drawStarFlower(secLayer, f.x, f.y, f.r, f.pc, f.cc, f.n, f.d);
+        });
+
+        // --- D. Hero Giant Blooms (7 huge layered focal flowers!) ---
+        // Left & right huge garden peonies
+        drawLayeredBlossom(heroLayer, 378, 352, 86, 'url(#peonyPink)', '#FFE2EC', '#F8D47C', 12, 0.52, 'So proud of you, Angkasaku! 🌸');
+        drawLayeredBlossom(heroLayer, 822, 352, 86, 'url(#peonyCoral)', '#FFEBDD', '#F8D47C', 12, 0.58, 'Every page brings you closer ✨');
+        // Far outer wide open tulips / poppies
+        drawLayeredBlossom(heroLayer, 268, 438, 66, 'url(#peonyPink)', '#FFE9EF', '#FFE082', 10, 0.62);
+        drawLayeredBlossom(heroLayer, 932, 438, 66, 'url(#peonyPink)', '#FFE9EF', '#FFE082', 10, 0.64);
+        // Lower-middle velvety buttercream rosettes
+        drawLayeredBlossom(heroLayer, 468, 468, 72, 'url(#rosetteCream)', '#FFF9E8', '#E9A860', 11, 0.68, '27 April 2024 — our sweetest start');
+        drawLayeredBlossom(heroLayer, 732, 468, 72, 'url(#rosetteCream)', '#FFF9E8', '#E9A860', 11, 0.72, 'May 6, 2005 — the world got brighter');
+
+        // SIGNATURE GIANT CENTER THUMBELINA ENCHANTED BLOSSOM (~180px wide!)
+        const heroCenter = el('g', { class: 'bloom-flower', style: 'animation-delay:0.78s;' }, heroLayer);
+        el('circle', { cx: 600, cy: 290, r: 145, fill: 'url(#thumbAura)', class: 'aura-pulse' }, heroCenter);
+        const tulipPetals = [
+          { rot: -52, fill: 'url(#heroPetalOuter)', op: 0.9 },
+          { rot: 52, fill: 'url(#heroPetalOuter)', op: 0.9 },
+          { rot: -28, fill: 'url(#heroPetalMid)', op: 0.96 },
+          { rot: 28, fill: 'url(#heroPetalMid)', op: 0.96 },
+          { rot: 0, fill: 'url(#heroPetalInner)', op: 1 },
+        ];
+        tulipPetals.forEach((p) => {
+          el('path', {
+            d: 'M600 412 C522 355, 514 208, 600 132 C686 208, 678 355, 600 412Z',
+            fill: p.fill, opacity: p.op,
+            transform: `rotate(${p.rot} 600 398)`,
+          }, heroCenter);
+        });
+        // Glowing golden stamens
+        el('circle', { cx: 600, cy: 315, r: 30, fill: '#FFE598', opacity: 0.7 }, heroCenter);
+        [-24, 0, 24].forEach((dx) => {
+          el('path', { d: `M600 348 L${600 + dx} 288`, stroke: '#D4921D', 'stroke-width': 3, 'stroke-linecap': 'round' }, heroCenter);
+          el('circle', { cx: 600 + dx, cy: 284, r: 6.5, fill: '#FFF9DE' }, heroCenter);
+        });
+        // Tiny glowing fairy silhouette peeking beside center bloom
+        const fairy = el('g', { transform: 'translate(632, 232) rotate(12)' }, heroCenter);
+        el('ellipse', { cx: -9, cy: -2, rx: 12, ry: 6, fill: '#FFFDF8', opacity: 0.75, transform: 'rotate(-28 -9 -2)' }, fairy);
+        el('ellipse', { cx: 9, cy: -2, rx: 12, ry: 6, fill: '#FFFDF8', opacity: 0.75, transform: 'rotate(28 9 -2)' }, fairy);
+        el('circle', { cx: 0, cy: -10, r: 5, fill: '#FFE8B8' }, fairy);
+        el('path', { d: 'M-5 -2 L5 -2 L8 14 L-8 14 Z', fill: '#FFE0EC' }, fairy);
+        // Pollen sparkles rising from Thumbelina heart
+        [-30, -10, 12, 32, 0].forEach((dx, idx) => {
+          el('circle', {
+            cx: 600 + dx, cy: 270, r: 3.4, fill: '#FFF5B8',
+            class: 'pollen-spark',
+            style: `--dx:${dx * 1.1}px; --dur:${3.6 + idx * 0.45}s; --del:${idx * 0.65}s;`,
+          }, heroCenter);
+        });
+        attachFlowerClick(heroCenter, 'Keep blooming at your own pace, Angkasaku! ✨');
+
+        // --- E. Abundant Baby's Breath, Forget-Me-Nots & Shimmering Dew Drops ---
+        const fillerCoords = [
+          [215, 310], [295, 330], [320, 235], [440, 220], [495, 255],
+          [705, 255], [760, 220], [880, 235], [905, 330], [985, 310],
+          [220, 485], [395, 425], [535, 395], [665, 395], [805, 425],
+          [980, 485], [550, 520], [650, 520], [410, 535], [790, 535],
+        ];
+        fillerCoords.forEach(([fx, fy], i) => {
+          const g = el('g', { class: 'bloom-filler', style: `animation-delay:${0.85 + i * 0.02}s;` }, fillerLayer);
+          const col = i % 3 === 0 ? '#FFFDF8' : i % 3 === 1 ? '#FFE1EC' : '#DDEEFF';
+          el('circle', { cx: fx, cy: fy, r: 7.5, fill: col }, g);
+          el('circle', { cx: fx + 12, cy: fy - 8, r: 5.5, fill: col }, g);
+          el('circle', { cx: fx - 11, cy: fy + 9, r: 5.5, fill: col }, g);
+          if (i % 4 === 0) el('circle', { cx: fx, cy: fy, r: 2.5, fill: '#F8D47C' }, g);
+        });
+      }
+      buildPanoramicBouquet();
+
+      // ============================================================
+      // 5. STAGE FLOW (Name Gate -> 3 Questions -> Bouquet -> Letter)
+      // ============================================================
+      const stage1 = document.getElementById('stage1');
+      const stage2 = document.getElementById('stage2');
+      const stageTransition = document.getElementById('stageTransition');
+      const stage3 = document.getElementById('stage3');
+
+      function showStage(hide, show) {
+        hide.classList.add('hidden');
+        show.classList.remove('hidden');
+        show.classList.remove('stage-enter');
+        void show.offsetWidth;
+        show.classList.add('stage-enter');
+      }
+      function shakeEl(node) {
+        node.classList.remove('shake-card');
+        void node.offsetWidth;
+        node.classList.add('shake-card');
+      }
+
+      // Stage 1: Name Gate
+      const nameForm = document.getElementById('nameForm');
+      const nameInput = document.getElementById('nameInput');
+      const nameFeedback = document.getElementById('nameFeedback');
+      const nameReplies = [
+        'Masa panggilan sayang sendiri lupa? Coba cek lagi di langit hatiku~',
+        'Eits bukan itu nih! Panggil yang bikin kangen tiap malam dong.',
+        "Kejauhan nih! Clue: huruf depannya A, belakangnya 'ku'~",
+      ];
+      let nameWrong = 0;
+
+      document.getElementById('nameHintBtn').addEventListener('click', () => {
+        document.getElementById('nameHintText').classList.toggle('hidden');
+        playChime(587.33, 0.35, 0.04);
+      });
+
+      nameForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        if (nameInput.value.trim().toLowerCase() === 'angkasaku') {
+          nameFeedback.classList.add('hidden');
+          spawnBurst(cw / 2, ch / 2, 28);
+          playArpeggio([523.25, 659.25, 783.99, 1046.5], 0.08);
+          showStage(stage1, stage2);
+          renderQuestion();
+        } else {
+          shakeEl(document.getElementById('stage1Card'));
+          playChime(280, 0.25, 0.05);
+          nameFeedback.textContent = nameReplies[nameWrong++ % nameReplies.length];
+          nameFeedback.classList.remove('hidden');
+        }
+      });
+
+      // Stage 2: 3 Interactive Questions
+      const quizCard = document.getElementById('quizCard');
+      const stepBadge = document.getElementById('stepBadge');
+      const questionTitle = document.getElementById('questionTitle');
+      const quizForm = document.getElementById('quizForm');
+      const quizInput = document.getElementById('quizInput');
+      const q3Arena = document.getElementById('q3Arena');
+      const promiseYesBtn = document.getElementById('promiseYesBtn');
+      const dodgeNoBtn = document.getElementById('dodgeNoBtn');
+      const dodgeBubble = document.getElementById('dodgeBubble');
+      const quizFeedback = document.getElementById('quizFeedback');
+
+      const questions = [
+        {
+          title: 'Kapan tanggal jadian kita ?',
+          placeholder: 'Contoh: 12 Mei 2023',
+          check: (raw) => {
+            const n = raw.toLowerCase().trim().replace(/[\s/.-]+/g, '');
+            return ['27april2024', '27apr2024', '27042024', '2742024', '20240427', '2024427', '27april24'].includes(n);
+          },
+          partialHint: (raw) => {
+            const s = raw.toLowerCase();
+            if (s.includes('27')) return 'Tanggal 27-nya udah bener tuh! Tinggal bulan & tahunnya~';
+            if (s.includes('apr') || s.includes('04') || s.includes('/4')) return 'Bulannya udah pas banget! Ayo ingat tanggal dan tahunnya!';
+            if (s.includes('2024')) return 'Tahun 2024-nya bener! Tanggal sama bulannya dikit lagi!';
+            return null;
+          },
+          wrongReplies: [
+            "Waduh, masa tanggal spesial kita ketuker? Aku pura-pura nggak denger dulu nih~",
+            'Dikit lagi bener tuh! Coba inget momen manis di bulan April!',
+            'Salah tanggal nih, nanti kenangannya nyasar lho!',
+          ],
+          idx: 0,
+          okMsg: 'Yey, bener banget! Satu bunga mekar nih 🌸',
+        },
+        {
+          title: 'Kapan tanggal lahir pacar kamu?',
+          placeholder: 'Contoh: 10 Juni 2004',
+          check: (raw) => {
+            const n = raw.toLowerCase().trim().replace(/[\s/.-]+/g, '');
+            return ['6mei2005', '06mei2005', '6may2005', '06may2005', '06052005', '652005', '20050506', '6mei05'].includes(n);
+          },
+          partialHint: (raw) => {
+            const s = raw.toLowerCase();
+            if (s.includes('mei') || s.includes('may')) return 'Bulan Mei-nya bener! Ayo lengkapi tanggal & tahunnya!';
+            if (s.includes('2005')) return 'Tahun 2005-nya tepat! Inget bulan kelima yuk!';
+            return null;
+          },
+          wrongReplies: [
+            'Wah bahaya kalau salah tanggal lahir pacar, kue ultahnya bisa salah kirim!',
+            'Ayo dong fokus, ini tanggal lahir orang yang lagi bikinin web ini nih~',
+            'Inget bulan kelima tahun 2005 yuk!',
+          ],
+          idx: 0,
+          okMsg: 'Mantap banget! Dua bunga sudah mekar cantik ✨',
+        },
+        {
+          title: 'Janji bakal semangat skripsian?',
+          isQ3: true,
+        },
+      ];
+
+      let currentQ = 0;
+      let dodgeCount = 0;
+      const dodgeMsgs = [
+        'Eits nggak kena! Skripsi nggak bakal kelar kalau dikejar kayak gini~',
+        'Masa mager sih Angkasaku? Ayo klik Janji dong!',
+        'Tombol ini anti-mager, pencet yang sebelah aja yuk!',
+        'Tuh kan tombolnya aja kabur biar kamu semangat!',
+      ];
+
+      function renderQuestion() {
+        const q = questions[currentQ];
+        stepBadge.textContent = `Pertanyaan ${currentQ + 1} dari 3 • Untuk Angkasaku`;
+        questionTitle.textContent = q.title;
+        quizFeedback.classList.add('hidden');
+        if (q.isQ3) {
+          quizForm.classList.add('hidden');
+          q3Arena.classList.remove('hidden');
+          dodgeBubble.classList.add('hidden');
+          promiseYesBtn.style.transform = 'scale(1)';
+          dodgeCount = 0;
+        } else {
+          q3Arena.classList.add('hidden');
+          quizForm.classList.remove('hidden');
+          quizInput.placeholder = q.placeholder;
+          quizInput.value = '';
+          quizInput.focus({ preventScroll: true });
+        }
+      }
+
+      quizForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const q = questions[currentQ];
+        if (q.check(quizInput.value)) {
+          document.getElementById(`bud${currentQ + 1}`).classList.add('is-bloomed');
+          quizFeedback.className = 'mt-4 rounded-2xl px-4 py-3 text-sm text-center font-medium leading-relaxed bg-emerald-100/90 border border-emerald-200 text-emerald-900';
+          quizFeedback.textContent = q.okMsg;
+          quizFeedback.classList.remove('hidden');
+          spawnBurst(cw / 2, ch * 0.4, 26);
+          playArpeggio([523.25, 659.25, 783.99, 1046.5], 0.075);
+          setTimeout(() => {
+            currentQ++;
+            renderQuestion();
+          }, 920);
+        } else {
+          shakeEl(quizCard);
+          playChime(260, 0.25, 0.05);
+          const hint = q.partialHint(quizInput.value);
+          quizFeedback.className = 'mt-4 rounded-2xl px-4 py-3 text-sm text-center font-medium leading-relaxed bg-rose-100/90 border border-rose-200 text-rose-800';
+          quizFeedback.textContent = hint || q.wrongReplies[q.idx++ % q.wrongReplies.length];
+          quizFeedback.classList.remove('hidden');
+        }
+      });
+
+      function dodgeNow(e) {
+        if (e) e.preventDefault();
+        const pad = 12;
+        const maxX = Math.max(pad, q3Arena.clientWidth - dodgeNoBtn.offsetWidth - pad);
+        const maxY = Math.max(46, q3Arena.clientHeight - dodgeNoBtn.offsetHeight - pad);
+        dodgeNoBtn.style.left = `${pad + Math.random() * (maxX - pad)}px`;
+        dodgeNoBtn.style.top = `${42 + Math.random() * (maxY - 42)}px`;
+        dodgeNoBtn.style.right = 'auto';
+        dodgeNoBtn.style.bottom = 'auto';
+        dodgeBubble.textContent = dodgeMsgs[dodgeCount % dodgeMsgs.length];
+        dodgeBubble.classList.remove('hidden');
+        dodgeCount++;
+        const scale = Math.min(1.42, 1 + dodgeCount * 0.08);
+        promiseYesBtn.style.transform = `scale(${scale.toFixed(2)})`;
+        playChime(440 + Math.random() * 140, 0.18, 0.035);
+      }
+      dodgeNoBtn.addEventListener('mouseenter', dodgeNow);
+      dodgeNoBtn.addEventListener('touchstart', dodgeNow, { passive: false });
+      dodgeNoBtn.addEventListener('click', dodgeNow);
+
+      promiseYesBtn.addEventListener('click', () => {
+        document.getElementById('bud3').classList.add('is-bloomed');
+        spawnBurst(cw / 2, ch * 0.42, 42);
+        playArpeggio([523.25, 659.25, 783.99, 987.77, 1046.5], 0.09);
+        setTimeout(() => {
+          showStage(stage2, stageTransition);
+          triggerPetalShower();
+          setTimeout(() => {
+            showStage(stageTransition, stage3);
+            replayBouquet();
+            setTimeout(() => {
+              document.getElementById('toggleLetterBtn').classList.add('btn-seal-pulse');
+              openLetter();
+            }, 1900);
+          }, 1800);
+        }, 650);
+      });
+
+      // Stage 3 Controls & Letter
+      const bouquetSvg = document.getElementById('thumbelinaBouquet');
+      const letterCard = document.getElementById('letterCard');
+      const toggleLetterBtn = document.getElementById('toggleLetterBtn');
+      const letterLines = Array.from(document.querySelectorAll('.letter-line'));
+      let letterTimers = [];
+
+      function replayBouquet() {
+        bouquetSvg.classList.remove('bouquet-bloom');
+        void bouquetSvg.offsetWidth;
+        bouquetSvg.classList.add('bouquet-bloom');
+        playArpeggio([523.25, 659.25, 783.99, 1046.5], 0.09);
+      }
+
+      document.getElementById('replayBtn').addEventListener('click', () => {
+        replayBouquet();
+        spawnBurst(cw / 2, ch * 0.36, 26);
+      });
+      document.getElementById('petalShowerBtn').addEventListener('click', triggerPetalShower);
+
+      function clearLetterTimers() {
+        letterTimers.forEach((t) => clearTimeout(t));
+        letterTimers = [];
+      }
+      function openLetter() {
+        toggleLetterBtn.classList.remove('btn-seal-pulse');
+        letterCard.classList.remove('hidden');
+        document.getElementById('skipLetterBtn').classList.remove('hidden');
+        clearLetterTimers();
+        letterLines.forEach((l) => l.classList.remove('show'));
+        letterLines.forEach((l, i) => {
+          letterTimers.push(setTimeout(() => {
+            l.classList.add('show');
+            if (i === letterLines.length - 1) document.getElementById('skipLetterBtn').classList.add('hidden');
+          }, 260 + i * 620));
+        });
+      }
+      toggleLetterBtn.addEventListener('click', () => {
+        if (letterCard.classList.contains('hidden')) {
+          openLetter();
+          setTimeout(() => letterCard.scrollIntoView({ behavior: 'smooth', block: 'nearest' }), 150);
+        } else {
+          letterCard.classList.add('hidden');
+          clearLetterTimers();
+        }
+      });
+      document.getElementById('closeLetterBtn').addEventListener('click', () => {
+        letterCard.classList.add('hidden');
+        clearLetterTimers();
+      });
+      document.getElementById('skipLetterBtn').addEventListener('click', () => {
+        clearLetterTimers();
+        letterLines.forEach((l) => l.classList.add('show'));
+        document.getElementById('skipLetterBtn').classList.add('hidden');
+      });
+      document.getElementById('restartAllBtn').addEventListener('click', () => {
+        clearLetterTimers();
+        letterCard.classList.add('hidden');
+        currentQ = 0;
+        [1, 2, 3].forEach((n) => document.getElementById(`bud${n}`).classList.remove('is-bloomed'));
+        nameInput.value = '';
+        nameFeedback.classList.add('hidden');
+        document.getElementById('nameHintText').classList.add('hidden');
+        showStage(stage3, stage1);
+      });
+    })();
+  </script>
+</body>
+
+</html>
